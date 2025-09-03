@@ -1,0 +1,22 @@
+# Environment and secrets
+.env
+venv/
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / OS
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Uploads and local data
+uploads/
+*.log
