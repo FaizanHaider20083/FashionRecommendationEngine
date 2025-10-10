@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylize Mode - Wardrobe Styling Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">StyleAI</span>
+                        </h1>
+                    </div>
+                    
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="/" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Home</a>
+                        <a href="/wardrobe" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">My Wardrobe</a>
+                        <a href="/outfits" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Outfits</a>
+                        <a href="/stylize" class="text-primary font-medium">Stylize</a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                        <svg id="sunIcon" class="w-5 h-5 text-yellow-500 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 text-purple-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-primary to-secondary rounded-lg text-white p-8 mb-8">
+            <div class="max-w-3xl">
+                <h1 class="text-3xl font-bold mb-4">✨ Stylize Mode</h1>
+                <p class="text-lg opacity-90 mb-6">
+                    Complete your look with AI-powered recommendations. Find the perfect pieces to enhance your style and create stunning outfits.
+                </p>
+                <div class="flex items-center space-x-6 text-sm opacity-80">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        AI-Curated Selection
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                        Best Prices
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Instant Delivery
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Outfit Builder -->
+            <div class="lg:col-span-2">
+                <!-- Current Outfit -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Current Outfit</h2>
+                        <div class="flex gap-2">
+                            <button id="loadFromWardrobe" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors text-sm">
+                                Load from Wardrobe
+                            </button>
+                            <button id="testAddItem" class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors text-sm">
+                                Test Add
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="currentOutfit" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <!-- Outfit items will be displayed here -->
+                    </div>
+                    
+                    <div id="emptyOutfit" class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <p class="text-gray-500 dark:text-gray-400">Start by adding items from your wardrobe</p>
+                    </div>
+
+                    <button id="getRecommendations" class="w-full bg-secondary text-white py-3 px-4 rounded-md hover:bg-purple-600 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Get Style Recommendations
+                    </button>
+                </div>
+
+                <!-- Recommendations -->
+                <div id="recommendationsSection" class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 hidden">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6">Recommended for You</h2>
+                    
+                    <div id="recommendationTabs" class="flex space-x-1 mb-6 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+                        <button class="tab-button active px-4 py-2 rounded-md text-sm font-medium transition-colors" data-tab="essentials">
+                            Missing Pieces
+                        </button>
+                        <button class="tab-button px-4 py-2 rounded-md text-sm font-medium transition-colors" data-tab="accessories">
+                            Accessories
+                        </button>
+                        <button class="tab-button px-4 py-2 rounded-md text-sm font-medium transition-colors" data-tab="upgrades">
+                            Upgrades
+                        </button>
+                    </div>
+
+                                    <div id="recommendationsContainer">
+                    <!-- Internal H&M Recommendations -->
+                    <div id="internalSection" class="mb-8" style="display: none;">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            From Your Wardrobe Collection
+                        </h3>
+                        <div id="internalGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Internal recommendations will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Affiliate Recommendations -->
+                    <div id="affiliateSection" class="mb-8" style="display: none;">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 7H5.4m0 0l-.4-2M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v4a2 2 0 01-2 2H9a2 2 0 01-2-2v-1m8-3h2l-2-2m0 0l-2-2m2 2h-6"/>
+                            </svg>
+                            Shop Similar Styles
+                            <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                                Affiliate Partners
+                            </span>
+                        </h3>
+                        <div id="affiliateGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Affiliate recommendations will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Fallback: Combined Grid (for backward compatibility) -->
+                    <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6" style="display: none;">
+                        <!-- Recommendations will be loaded here -->
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Search -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Search</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <input type="text" id="searchQuery" placeholder="Search for items..." class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <select id="searchCategory" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 dark:text-white">
+                                <option value="">All Categories</option>
+                                <option value="shirt">Shirts</option>
+                                <option value="pants">Pants</option>
+                                <option value="dress">Dresses</option>
+                                <option value="jacket">Jackets</option>
+                                <option value="shoes">Shoes</option>
+                                <option value="accessory">Accessories</option>
+                            </select>
+                        </div>
+                        
+                        <button id="searchButton" class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-blue-600 transition-colors">
+                            Search Products
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Style Stats -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Style Stats</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Outfits Created</span>
+                            <span class="font-medium text-gray-900 dark:text-white">24</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Items in Wardrobe</span>
+                            <span class="font-medium text-gray-900 dark:text-white" id="wardrobeCount">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Style Score</span>
+                            <span class="font-medium text-primary">92/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Trending Now</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-red-400 rounded-lg"></div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Oversized Blazers</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Professional chic</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-400 rounded-lg"></div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Wide-leg Jeans</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Casual comfort</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-400 rounded-lg"></div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Statement Earrings</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Bold accessories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wardrobe Modal -->
+    <div id="wardrobeModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[80vh] overflow-hidden">
+                <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Select Items from Wardrobe</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6 overflow-y-auto max-h-96">
+                    <div id="wardrobeItems" class="grid grid-cols-3 md:grid-cols-4 gap-4">
+                        <!-- Wardrobe items will be loaded here -->
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 p-6 border-t border-gray-200 dark:border-gray-700">
+                    <button id="cancelSelection" class="px-4 py-2 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="addSelectedItems" class="px-4 py-2 bg-gray-400 text-white rounded-md transition-colors" disabled>
+                        Add Selected Items
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', function() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // State management
+        let currentOutfitItems = [];
+        let wardrobeItems = [];
+        let selectedWardrobeItems = [];
+
+        // Load wardrobe data
+        async function loadWardrobe() {
+            try {
+                // Load a larger sample of wardrobe items for stylizing
+                const response = await fetch('/api/wardrobe/1?page=0&limit=100');
+                const result = await response.json();
+                
+                if (result.success) {
+                    wardrobeItems = result.items;
+                    document.getElementById('wardrobeCount').textContent = result.total_items;
+                    console.log('Loaded wardrobe:', wardrobeItems.length, 'items out of', result.total_items, 'total');
+                    
+                    // Debug: Check the structure of the first few items
+                    if (wardrobeItems.length > 0) {
+                        console.log('First wardrobe item:', wardrobeItems[0]);
+                        console.log('Item ID type:', typeof wardrobeItems[0].id);
+                    }
+                } else {
+                    console.error('Failed to load wardrobe:', result.message);
+                    showNotification('Failed to load wardrobe items', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading wardrobe:', error);
+                showNotification('Error loading wardrobe items', 'error');
+            }
+        }
+
+        // Modal functionality
+        document.getElementById('loadFromWardrobe').addEventListener('click', function() {
+            displayWardrobeModal();
+            document.getElementById('wardrobeModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('wardrobeModal').classList.add('hidden');
+        });
+
+        document.getElementById('cancelSelection').addEventListener('click', function() {
+            document.getElementById('wardrobeModal').classList.add('hidden');
+        });
+
+        function displayWardrobeModal() {
+            const wardrobeItemsGrid = document.getElementById('wardrobeItems');
+            
+            console.log('Displaying wardrobe modal with', wardrobeItems.length, 'items');
+            
+            wardrobeItemsGrid.innerHTML = wardrobeItems.map(item => `
+                <div class="wardrobe-item cursor-pointer border-2 border-transparent rounded-lg p-2 hover:border-primary transition-colors" data-item-id="${item.id}">
+                    <div class="aspect-square bg-gray-200 dark:bg-gray-600 rounded-lg mb-2 overflow-hidden">
+                        ${item.image_path ? `
+                            <img src="/data/${item.image_path}" alt="${item.name}" class="w-full h-full object-cover" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full flex items-center justify-center text-gray-400" style="display: none;">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        ` : `
+                            <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        `}
+                    </div>
+                    <p class="text-xs text-center text-gray-900 dark:text-white font-medium">${item.name}</p>
+                    <p class="text-xs text-center text-gray-500 dark:text-gray-400">${item.category.replace('_', ' ')}</p>
+                    <p class="text-xs text-center text-primary">${item.price ? '$' + item.price.toFixed(1) : ''}</p>
+                </div>
+            `).join('');
+
+            // Add click handlers with better event management
+            document.querySelectorAll('.wardrobe-item').forEach((item, index) => {
+                console.log(`Attaching click handler to item ${index}:`, item.dataset.itemId);
+                
+                // Remove any existing click handlers
+                const newItem = item.cloneNode(true);
+                item.parentNode.replaceChild(newItem, item);
+                
+                newItem.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    console.log('Item clicked:', this.dataset.itemId);
+                    
+                    // Toggle selection state with more visible styling
+                    const isSelected = this.classList.contains('border-primary');
+                    if (isSelected) {
+                        // Deselect
+                        this.classList.remove('border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                        this.style.borderColor = '';
+                        this.style.borderWidth = '';
+                        this.style.backgroundColor = '';
+                        console.log('Deselected item:', this.dataset.itemId);
+                    } else {
+                        // Select with very visible styling
+                        this.classList.add('border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                        this.style.borderColor = '#3B82F6';
+                        this.style.borderWidth = '3px';
+                        this.style.backgroundColor = '#EBF8FF';
+                        console.log('Selected item:', this.dataset.itemId);
+                    }
+                    
+                    // Update button text and state
+                    const selectedCount = document.querySelectorAll('.wardrobe-item.border-primary').length;
+                    const addButton = document.getElementById('addSelectedItems');
+                    
+                    if (selectedCount > 0) {
+                        addButton.textContent = `Add ${selectedCount} Selected Item(s)`;
+                        addButton.disabled = false;
+                        addButton.className = 'px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600 transition-colors';
+                    } else {
+                        addButton.textContent = 'Add Selected Items';
+                        addButton.disabled = true;
+                        addButton.className = 'px-4 py-2 bg-gray-400 text-white rounded-md transition-colors';
+                    }
+                    
+                    console.log('Total selected items:', selectedCount);
+                });
+            });
+        }
+
+        document.getElementById('addSelectedItems').addEventListener('click', function() {
+            const selectedItems = document.querySelectorAll('.wardrobe-item.border-primary');
+            console.log('Add button clicked. Selected items count:', selectedItems.length);
+            console.log('Selected elements:', selectedItems);
+            
+            if (selectedItems.length === 0) {
+                showNotification('Please select at least one item', 'error');
+                return;
+            }
+            
+            let addedCount = 0;
+            selectedItems.forEach((itemElement, index) => {
+                const itemId = itemElement.dataset.itemId;
+                console.log(`Processing item ${index}: ID=${itemId}, Type=${typeof itemId}`);
+                
+                // Try to find item with both string and parsed ID
+                let item = wardrobeItems.find(w => w.id === itemId);
+                if (!item) {
+                    item = wardrobeItems.find(w => String(w.id) === String(itemId));
+                }
+                if (!item) {
+                    item = wardrobeItems.find(w => w.id === parseInt(itemId));
+                }
+                
+                console.log('Found item:', item?.name, 'Item ID type:', typeof item?.id);
+                
+                if (item) {
+                    // Check if already in outfit (with type-safe comparison)
+                    const alreadyExists = currentOutfitItems.find(o => 
+                        String(o.id) === String(item.id) || o.id === item.id
+                    );
+                    
+                    if (!alreadyExists) {
+                        currentOutfitItems.push(item);
+                        addedCount++;
+                        console.log('Added to outfit:', item.name);
+                    } else {
+                        console.log('Item already in outfit:', item.name);
+                    }
+                } else {
+                    console.error('Could not find item with ID:', itemId);
+                }
+            });
+            
+            console.log(`Added ${addedCount} items. Current outfit size:`, currentOutfitItems.length);
+            updateCurrentOutfitDisplay();
+            document.getElementById('wardrobeModal').classList.add('hidden');
+            
+            if (addedCount > 0) {
+                showNotification(`Added ${addedCount} item(s) to your outfit!`, 'success');
+            } else {
+                showNotification('No new items were added (may already be in outfit)', 'warning');
+            }
+            
+            // Clear selections
+            document.querySelectorAll('.wardrobe-item.border-primary').forEach(item => {
+                item.classList.remove('border-primary', 'bg-blue-50', 'dark:bg-blue-900/20');
+                item.style.borderColor = '';
+                item.style.borderWidth = '';
+                item.style.backgroundColor = '';
+            });
+        });
+
+        function updateCurrentOutfitDisplay() {
+            console.log('Updating current outfit display with', currentOutfitItems.length, 'items');
+            
+            const currentOutfitElement = document.getElementById('currentOutfit');
+            const emptyOutfitElement = document.getElementById('emptyOutfit');
+            const getRecommendationsButton = document.getElementById('getRecommendations');
+            
+            if (currentOutfitItems.length === 0) {
+                console.log('No items in outfit, showing empty state');
+                currentOutfitElement.classList.add('hidden');
+                emptyOutfitElement.classList.remove('hidden');
+                getRecommendationsButton.disabled = true;
+                return;
+            }
+            
+            console.log('Showing outfit with items:', currentOutfitItems.map(i => i.name));
+            currentOutfitElement.classList.remove('hidden');
+            emptyOutfitElement.classList.add('hidden');
+            getRecommendationsButton.disabled = false;
+            
+            currentOutfitElement.innerHTML = currentOutfitItems.map(item => `
+                <div class="relative bg-gray-100 dark:bg-gray-700 rounded-lg p-3">
+                    <button class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600 transition-colors" onclick="removeOutfitItem(${item.id})">
+                        ×
+                    </button>
+                    <div class="aspect-square bg-gray-200 dark:bg-gray-600 rounded mb-2 overflow-hidden">
+                        ${item.image_path ? `
+                            <img src="/data/${item.image_path}" alt="${item.name}" class="w-full h-full object-cover" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full flex items-center justify-center text-gray-400" style="display: none;">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        ` : `
+                            <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        `}
+                    </div>
+                    <p class="text-xs font-medium text-gray-900 dark:text-white">${item.name}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">${item.category.replace('_', ' ')}</p>
+                    <p class="text-xs text-primary">${item.price ? '$' + item.price.toFixed(1) : ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function removeOutfitItem(itemId) {
+            console.log('Attempting to remove item with ID:', itemId, 'Type:', typeof itemId);
+            console.log('Current outfit items before removal:', currentOutfitItems.map(i => ({id: i.id, type: typeof i.id, name: i.name})));
+            
+            const initialLength = currentOutfitItems.length;
+            // Try both string and number comparison since ID types might be mixed
+            currentOutfitItems = currentOutfitItems.filter(item => 
+                item.id !== itemId && item.id !== String(itemId) && String(item.id) !== String(itemId)
+            );
+            
+            console.log('Items after removal:', currentOutfitItems.length, 'Removed:', initialLength - currentOutfitItems.length);
+            updateCurrentOutfitDisplay();
+            
+            if (currentOutfitItems.length < initialLength) {
+                showNotification('Item removed from outfit', 'info');
+            } else {
+                showNotification('Could not remove item - ID mismatch', 'error');
+            }
+        }
+
+        // Recommendations functionality
+        document.getElementById('getRecommendations').addEventListener('click', async function() {
+            if (currentOutfitItems.length === 0) return;
+            
+            this.textContent = 'Getting Recommendations...';
+            this.disabled = true;
+            
+            try {
+                const response = await fetch('/api/stylize-outfit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        outfit_items: currentOutfitItems,
+                        user_id: 1
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                                    displayRecommendations(result.recommendations, result.internal_count, result.affiliate_count);
+                document.getElementById('recommendationsSection').classList.remove('hidden');
+                } else {
+                    showNotification(result.message || 'Error getting recommendations', 'error');
+                }
+            } catch (error) {
+                showNotification('Error getting recommendations: ' + error.message, 'error');
+            } finally {
+                this.textContent = 'Get Style Recommendations';
+                this.disabled = false;
+            }
+        });
+
+            function displayRecommendations(recommendations, internalCount = 0, affiliateCount = 0) {
+        // Separate internal and affiliate recommendations
+        const internalRecs = recommendations.slice(0, internalCount || 0);
+        const affiliateRecs = recommendations.slice(internalCount || 0);
+        
+        // Display internal recommendations
+        if (internalRecs.length > 0) {
+            const internalGrid = document.getElementById('internalGrid');
+            internalGrid.innerHTML = internalRecs.map(rec => createRecommendationCard(rec, 'internal')).join('');
+            document.getElementById('internalSection').style.display = 'block';
+        }
+        
+        // Display affiliate recommendations
+        if (affiliateRecs.length > 0) {
+            const affiliateGrid = document.getElementById('affiliateGrid');
+            affiliateGrid.innerHTML = affiliateRecs.map(rec => createRecommendationCard(rec, 'affiliate')).join('');
+            document.getElementById('affiliateSection').style.display = 'block';
+        }
+        
+        // Fallback: display all in single grid if no separation info
+        if (!internalCount && !affiliateCount) {
+            const grid = document.getElementById('recommendationsGrid');
+            grid.innerHTML = recommendations.map(rec => createRecommendationCard(rec, 'mixed')).join('');
+            document.getElementById('recommendationsGrid').style.display = 'grid';
+        }
+    }
+    
+    function createRecommendationCard(rec, type = 'mixed') {
+        const isAffiliate = type === 'affiliate';
+        const affiliateBadge = isAffiliate ? `
+            <div class="absolute top-2 right-2">
+                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                    ${rec.product?.affiliate_network || 'Partner'}
+                </span>
+            </div>
+        ` : '';
+        
+        const priceDisplay = rec.product?.price ? `$${parseFloat(rec.product.price).toFixed(1)}` : 'Price N/A';
+        
+        return `
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden hover:shadow-md transition-shadow relative">
+                ${affiliateBadge}
+                <div class="aspect-square bg-gray-200 dark:bg-gray-600">
+                    <img src="${rec.product.thumbnail_url}" alt="${rec.product.name}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-gray-400\\'><svg class=\\'w-12 h-12\\' fill=\\'none\\' stroke=\\'currentColor\\' viewBox=\\'0 0 24 24\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\\'></path></svg></div>'">
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                            rec.recommendation_type === 'essential' ? 'bg-red-100 text-red-800' :
+                            rec.recommendation_type === 'accessory' ? 'bg-green-100 text-green-800' :
+                            'bg-blue-100 text-blue-800'
+                        }">
+                            ${rec.recommendation_type}
+                        </span>
+                        ${rec.product.original_price ? `
+                            <span class="text-xs text-gray-500 line-through">$${rec.product.original_price}</span>
+                        ` : ''}
+                    </div>
+                    <h3 class="font-medium text-gray-900 dark:text-white mb-1 text-sm">${rec.product.name}</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">${rec.product.brand}</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mb-3">${rec.reason}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-semibold text-gray-900 dark:text-white">${priceDisplay}</span>
+                        <button onclick="handleAffiliateClick('${rec.product.id}', '${rec.product.tracked_url || rec.product.affiliate_url || '#'}')" class="bg-primary text-white px-3 py-1 rounded text-xs hover:bg-blue-600 transition-colors">
+                            ${isAffiliate ? 'Shop Now' : 'View Similar'}
+                        </button>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        ${rec.product.affiliate_network || 'H&M'} ${rec.product.commission_rate ? `• ${(rec.product.commission_rate * 100).toFixed(1)}% commission` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        }
+
+        async function handleAffiliateClick(productId, affiliateUrl) {
+            // Track the click
+            try {
+                await fetch('/api/track-affiliate-click', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        user_id: 1
+                    })
+                });
+            } catch (error) {
+                console.error('Error tracking click:', error);
+            }
+            
+            // Open affiliate link
+            window.open(affiliateUrl, '_blank');
+        }
+
+        // Tab functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.tab-button').forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'dark:bg-gray-800', 'shadow-sm');
+                    b.classList.add('text-gray-500', 'dark:text-gray-400');
+                });
+                
+                this.classList.add('active', 'bg-white', 'dark:bg-gray-800', 'shadow-sm');
+                this.classList.remove('text-gray-500', 'dark:text-gray-400');
+                
+                // Filter recommendations by type
+                // In a real app, you'd filter the displayed recommendations
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchButton').addEventListener('click', async function() {
+            const query = document.getElementById('searchQuery').value;
+            const category = document.getElementById('searchCategory').value;
+            
+            if (!query.trim()) {
+                showNotification('Please enter a search query', 'error');
+                return;
+            }
+            
+            this.textContent = 'Searching...';
+            this.disabled = true;
+            
+            try {
+                const response = await fetch('/api/search-products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        category: category
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Display search results as recommendations
+                    const searchResults = result.products.map(product => ({
+                        product: {
+                            ...product,
+                            tracked_url: product.affiliate_url // Use direct URL for search results
+                        },
+                        recommendation_type: 'search',
+                        reason: `Matches your search for "${query}"`,
+                        confidence_score: product.relevance_score || 0.5
+                    }));
+                    
+                    displayRecommendations(searchResults);
+                    document.getElementById('recommendationsSection').classList.remove('hidden');
+                } else {
+                    showNotification(result.message || 'Error searching products', 'error');
+                }
+            } catch (error) {
+                showNotification('Error searching products: ' + error.message, 'error');
+            } finally {
+                this.textContent = 'Search Products';
+                this.disabled = false;
+            }
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${
+                type === 'success' ? 'bg-green-500 text-white' : 
+                type === 'error' ? 'bg-red-500 text-white' : 
+                'bg-blue-500 text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Test button to manually add an item
+        document.getElementById('testAddItem').addEventListener('click', function() {
+            if (wardrobeItems.length > 0) {
+                const testItem = wardrobeItems[0];
+                console.log('Test adding item:', testItem);
+                
+                if (!currentOutfitItems.find(item => item.id === testItem.id)) {
+                    currentOutfitItems.push(testItem);
+                    updateCurrentOutfitDisplay();
+                    showNotification('Test item added!', 'success');
+                } else {
+                    showNotification('Test item already in outfit', 'info');
+                }
+            } else {
+                showNotification('No wardrobe items loaded', 'error');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWardrobe();
+        });
+    </script>
+</body>
+</html> 
